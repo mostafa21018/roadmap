@@ -1,0 +1,1053 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;color:var(--color-text-primary);background:transparent}
+.app{padding:1rem 0 2rem}
+.hero{text-align:center;padding:1.2rem 1rem 1.8rem}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:#059669;display:inline-block;animation:pulse 2s infinite}
+.hero h1{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:700;margin-bottom:.5rem}
+.hero p{font-size:12.5px;color:var(--color-text-secondary);max-width:520px;margin:0 auto;line-height:1.6}
+
+.track-block{margin-bottom:2rem}
+.track-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px 14px 0 0;border:0.5px solid var(--color-border-tertiary);border-bottom:none}
+.track-header.se{background:#1e3a8a18}
+.track-header.php{background:#4c1d9518}
+.track-icon{font-size:18px}
+.track-title{font-size:14px;font-weight:700}
+.track-subtitle{font-size:11px;color:var(--color-text-secondary);margin-left:auto;font-family:'JetBrains Mono',monospace}
+
+.levels-row{display:grid;grid-template-columns:repeat(3,1fr);border:0.5px solid var(--color-border-tertiary);border-radius:0 0 14px 14px;overflow:hidden}
+.level-col{padding:1rem;border-right:0.5px solid var(--color-border-tertiary)}
+.level-col:last-child{border-right:none}
+
+.level-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;margin-bottom:.6rem}
+.badge-fresh{background:#d1fae5;color:#065f46}
+.badge-junior{background:#dbeafe;color:#1e3a8a}
+.badge-senior{background:#ede9fe;color:#4c1d95}
+
+.level-col h3{font-size:12.5px;font-weight:600;margin-bottom:.4rem}
+.level-col .summary{font-size:11px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:.8rem;padding-bottom:.8rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+
+.sec-label{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);font-family:'JetBrains Mono',monospace;margin-bottom:5px}
+
+.skills-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.8rem}
+.skill-pill{font-size:10px;padding:2px 7px;border-radius:6px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);display:flex;align-items:center;gap:3px}
+.skill-pill .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+.roadmap-list{display:flex;flex-direction:column;gap:0;margin-bottom:.8rem}
+.rm-item{display:flex;gap:7px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.rm-item:last-child{border-bottom:none}
+.rm-num{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px}
+.rm-title{font-size:11px;font-weight:600;margin-bottom:1px}
+.rm-sub{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+
+/* Resource tabs */
+.res-tabs{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.res-tab{padding:3px 8px;border-radius:6px;border:0.5px solid var(--color-border-tertiary);font-size:9.5px;font-weight:500;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:'Sora',sans-serif;transition:all .15s}
+.res-tab.active{background:var(--color-background-primary);border-color:var(--color-border-primary);color:var(--color-text-primary)}
+
+.res-panel{display:none}
+.res-panel.active{display:block}
+
+.res-list{display:flex;flex-direction:column;gap:3px}
+.res-item{font-size:10.5px;color:var(--color-text-secondary);display:flex;gap:5px;align-items:flex-start;line-height:1.4}
+.res-item .ri{flex-shrink:0;font-size:9px;margin-top:2px;color:var(--color-text-tertiary);font-family:'JetBrains Mono',monospace}
+.res-item .rl{color:var(--color-text-info);cursor:pointer;text-decoration:none}
+.res-item .rl:hover{text-decoration:underline}
+.res-item .tag{display:inline-block;padding:1px 5px;border-radius:4px;font-size:8.5px;font-weight:600;margin-left:3px;vertical-align:middle}
+.tag.ar{background:#fef3c7;color:#92400e}
+.tag.en{background:#dbeafe;color:#1e3a8a}
+.tag.free{background:#d1fae5;color:#065f46}
+.tag.paid{background:#fee2e2;color:#991b1b}
+
+.cert-list{display:flex;flex-direction:column;gap:3px;margin-bottom:.5rem}
+.cert-item{font-size:10px;color:var(--color-text-secondary);display:flex;gap:4px;align-items:flex-start;line-height:1.4}
+.cert-item::before{content:'✦';font-size:8px;flex-shrink:0;color:var(--color-text-tertiary);margin-top:2px}
+
+/* Job section */
+.job-section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:1.25rem;margin-top:1.5rem}
+.job-section h2{font-size:14px;font-weight:700;margin-bottom:.3rem}
+.job-section>p{font-size:11.5px;color:var(--color-text-secondary);margin-bottom:1rem;line-height:1.5}
+
+.job-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-bottom:1rem}
+.job-card{border:0.5px solid var(--color-border-tertiary);border-radius:9px;padding:9px 11px;background:var(--color-background-secondary);cursor:pointer;transition:all .2s}
+.job-card:hover{border-color:var(--color-border-primary);transform:translateY(-1px)}
+.job-card .jname{font-size:11.5px;font-weight:600;margin-bottom:2px}
+.job-card .jdesc{font-size:10px;color:var(--color-text-secondary)}
+.job-card .jarrow{font-size:9px;color:var(--color-text-tertiary);float:right;font-family:'JetBrains Mono',monospace}
+
+.tips-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin-bottom:1rem}
+.tip{background:var(--color-background-secondary);border-radius:9px;padding:9px 11px;border:0.5px solid var(--color-border-tertiary)}
+.tip .ti{font-size:13px;margin-bottom:3px;display:block}
+.tip .tt{font-size:11px;font-weight:600;margin-bottom:2px}
+.tip .tx{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+
+.action-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.abtn{padding:9px 12px;border-radius:8px;border:0.5px solid var(--color-border-secondary);font-size:11.5px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;transition:all .2s;text-align:left;line-height:1.3}
+.abtn:hover{transform:translateY(-1px)}
+.abtn.blue{background:#1e3a8a;color:#93c5fd;border-color:#3b82f6}
+.abtn.blue:hover{background:#1e40af}
+.abtn.purple{background:#312e81;color:#c4b5fd;border-color:#7c3aed}
+.abtn.purple:hover{background:#3730a3}
+.abtn.green{background:#064e3b;color:#6ee7b7;border-color:#059669}
+.abtn.green:hover{background:#065f46}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media(max-width:600px){
+  .levels-row{grid-template-columns:1fr}
+  .level-col{border-right:none;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .level-col:last-child{border-bottom:none}
+  .action-btns{grid-template-columns:1fr}
+}
+</style>
+
+<!-- <div class="app"> -->
+  <!-- <h2 class="sr-only">Complete Career Roadmap with Arabic and English Resources</h2> -->
+  <div class="hero">
+    <!-- <div class="hero-badge"><span></span> complete career atlas v2</div> -->
+    <!-- <h1>All levels · All resources · Both tracks</h1> -->
+    <!-- <p>Sites, books, YouTube (Arabic & English) for every level — Software Engineer and PHP/Laravel Backend.</p> -->
+  <!-- </div> -->
+
+
+  <!-- ===== SOFTWARE ENGINEER ===== -->
+  <div class="track-block">
+    <div class="track-header se">
+      <span class="track-icon">💻</span>
+      <span class="track-title">Software Engineer</span>
+      <span class="track-subtitle">full-stack · frontend · backend</span>
+    </div>
+    <div class="levels-row">
+
+      <!-- SE FRESH -->
+      <div class="level-col">
+        <div class="level-badge badge-fresh">🌱 Fresh · 0–1 yr</div>
+        <h3>Software Engineer — Entry</h3>
+        <p class="summary">Master fundamentals: algorithms, data structures, one full-stack framework. Build projects
+          and prove your skills.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Data Structures</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Algorithms</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Git & GitHub</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>HTML / CSS</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>JavaScript</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>React basics</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>SQL basics</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Linux CLI</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Python / Node.js</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">1</div>
+            <div>
+              <div class="rm-title">Learn a language deeply</div>
+              <div class="rm-sub">Python or JS — 100 LeetCode easy problems</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#4f8ef720;color:#4f8ef7">2</div>
+            <div>
+              <div class="rm-title">Build a full-stack app</div>
+              <div class="rm-sub">Blog or to-do. Deploy it live.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">3</div>
+            <div>
+              <div class="rm-title">Open source contributions</div>
+              <div class="rm-sub">Fix GitHub bugs. Build your profile.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#f59e0b20;color:#f59e0b">4</div>
+            <div>
+              <div class="rm-title">Apply & iterate</div>
+              <div class="rm-sub">Apply to juniors, track feedback, refine CV.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="se-fresh-tabs">
+          <button class="res-tab active" onclick="switchTab('se-fresh','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('se-fresh','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('se-fresh','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('se-fresh','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="se-fresh-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://freecodecamp.org')">freeCodeCamp.org</a><span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://theodinproject.com')">The Odin Project</a><span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://cs50.harvard.edu')">CS50 Harvard</a><span class="tag free">free</span><span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://leetcode.com')">LeetCode — Easy 100</a><span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://roadmap.sh')">roadmap.sh</a><span class="tag free">free</span><span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://w3schools.com')">W3Schools</a><span class="tag free">free</span><span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="se-fresh-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Head First Programming<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Eloquent JavaScript — Marijn Haverbeke<span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Python Crash Course — Eric Matthes<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Automate the Boring Stuff with Python<span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Computer Science Distilled<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="se-fresh-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TraversyMedia')">Traversy Media</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@freecodecamp')">freeCodeCamp Channel</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@WebDevSimplified')">Web Dev Simplified</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@CS50')">CS50 Official</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@programmingwithmosh')">Programming with Mosh</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="se-fresh-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ElzeroWebSchool')">Elzero Web School — عمرو محمد</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@AhmedSamirChannel')">Ahmed Samir</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@AbdullaAbuhasna')">Abdulla Abu Hasna</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@muhammad_ridha')">محمد رضا — Python</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@BroCodez')">Osama Elzero — HTML/CSS</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">Meta Front-End Developer (Coursera)</div>
+          <div class="cert-item">Google IT Support Certificate</div>
+          <div class="cert-item">AWS Cloud Practitioner</div>
+        </div>
+      </div>
+
+      <!-- SE JUNIOR -->
+      <div class="level-col">
+        <div class="level-badge badge-junior">⚡ Junior · 1–3 yrs</div>
+        <h3>Software Engineer — Mid</h3>
+        <p class="summary">React, TypeScript, design patterns, testing, Docker. Contribute to team codebases and master
+          code review.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>React / Next.js</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>TypeScript</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Testing (Jest)</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Docker</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>CI/CD</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>PostgreSQL</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Redis</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>Design Patterns</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>Agile/Scrum</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#4f8ef720;color:#4f8ef7">1</div>
+            <div>
+              <div class="rm-title">Master a framework end-to-end</div>
+              <div class="rm-sub">Production React/Next.js app with full auth</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">2</div>
+            <div>
+              <div class="rm-title">Testing & clean code</div>
+              <div class="rm-sub">Unit + integration tests. SOLID principles.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">3</div>
+            <div>
+              <div class="rm-title">DevOps basics</div>
+              <div class="rm-sub">Docker, GitHub Actions, CI/CD pipelines.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#f59e0b20;color:#f59e0b">4</div>
+            <div>
+              <div class="rm-title">Code reviews daily</div>
+              <div class="rm-sub">Pair program. Learn from senior devs.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="se-junior-tabs">
+          <button class="res-tab active" onclick="switchTab('se-junior','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('se-junior','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('se-junior','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('se-junior','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="se-junior-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://roadmap.sh/react')">roadmap.sh/react</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://refactoring.guru')">Refactoring.guru</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://javascript.info')">javascript.info</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://testingjavascript.com')">TestingJavaScript.com</a><span
+                  class="tag paid">paid</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://docs.docker.com')">Docker official docs</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://github.com/donnemartin/system-design-primer')">System Design
+                  Primer</a><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="se-junior-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Clean Code — Robert C. Martin<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>The Pragmatic Programmer<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Design Patterns — Gang of Four<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>You Don't Know JS (Kyle Simpson)<span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Node.js Design Patterns<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="se-junior-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@t3dotgg')">Theo — t3.gg</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@jackherrington')">Jack Herrington</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@Fireship')">Fireship</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@MiduDev')">Midudev (React)</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ByteByteGo')">ByteByteGo — System Design</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="se-junior-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ElzeroWebSchool')">Elzero Web School</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@AhmedSamirChannel')">Ahmed Samir — React</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@codezilla1')">Code Zilla</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@MohammedAlhajjar')">محمد الحجار — TypeScript</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@MahmoudAbdElraouf')">محمود عبدالرؤوف</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">AWS Solutions Architect Associate</div>
+          <div class="cert-item">Meta React Developer (Coursera)</div>
+          <div class="cert-item">MongoDB Associate Developer</div>
+        </div>
+      </div>
+
+      <!-- SE SENIOR -->
+      <div class="level-col">
+        <div class="level-badge badge-senior">🏆 Senior · 3+ yrs</div>
+        <h3>Software Engineer — Senior</h3>
+        <p class="summary">Architect systems, lead teams, define tech strategy. System design, cloud mastery, and
+          engineering leadership.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>System Design</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Microservices</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Kubernetes</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Event-Driven</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>DB tuning</span>
+          <span class="skill-pill"><span class="dot" style="background:#e11d48"></span>Team leadership</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>AWS / GCP</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>Monitoring</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">1</div>
+            <div>
+              <div class="rm-title">Design full systems</div>
+              <div class="rm-sub">RFCs, architecture trade-offs, scalability.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#e11d4820;color:#e11d48">2</div>
+            <div>
+              <div class="rm-title">Lead & mentor</div>
+              <div class="rm-sub">1:1s, code reviews at scale, hire juniors.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">3</div>
+            <div>
+              <div class="rm-title">Master cloud & infra</div>
+              <div class="rm-sub">AWS/GCP, Kubernetes, Terraform IaC.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#f59e0b20;color:#f59e0b">4</div>
+            <div>
+              <div class="rm-title">Thought leadership</div>
+              <div class="rm-sub">Blog, talks, open source. Build reputation.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="se-senior-tabs">
+          <button class="res-tab active" onclick="switchTab('se-senior','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('se-senior','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('se-senior','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('se-senior','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="se-senior-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://highscalability.com')">High Scalability</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://aws.amazon.com/architecture')">AWS Architecture Center</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://martinfowler.com')">martinfowler.com</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://github.com/madd86/awesome-system-design')">Awesome System Design</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://kubernetes.io/docs')">Kubernetes official docs</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="se-senior-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Designing Data-Intensive Apps — Kleppmann<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Staff Engineer — Will Larson<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Building Microservices — Sam Newman<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Software Architecture Patterns — Richards<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>An Elegant Puzzle — Will Larson<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="se-senior-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ByteByteGo')">ByteByteGo</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@NeetCode')">NeetCode — System Design</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@GauravSensei')">Gaurav Sen</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TechWorldwithNana')">TechWorld with Nana (K8s)</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@GOTO-')">GOTO Conferences</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="se-senior-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@codezilla1')">Code Zilla — System Design</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@meganzayet')">Megan Zayet — Architecture</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@MohammedAlhajjar')">محمد الحجار — Microservices</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Ahmed Al-Sisi — Cloud AR<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Rashed Alsubhi — DevOps<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">AWS Solutions Architect Professional</div>
+          <div class="cert-item">CKA — Certified Kubernetes Admin</div>
+          <div class="cert-item">Google Professional Cloud Architect</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHP / LARAVEL ===== -->
+  <div class="track-block">
+    <div class="track-header php">
+      <span class="track-icon">🐘</span>
+      <span class="track-title">Backend Developer — PHP / Laravel</span>
+      <span class="track-subtitle">api · saas · backend systems</span>
+    </div>
+    <div class="levels-row">
+
+      <!-- PHP FRESH -->
+      <div class="level-col">
+        <div class="level-badge badge-fresh">🌱 Fresh · 0–1 yr</div>
+        <h3>PHP/Laravel — Entry</h3>
+        <p class="summary">PHP fundamentals, MySQL, Laravel MVC. Build CRUD apps and deploy your first project.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>PHP 8 basics</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>MySQL / SQL</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Laravel MVC</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Eloquent ORM</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>Blade templates</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>REST APIs</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Git & GitHub</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>Composer</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">1</div>
+            <div>
+              <div class="rm-title">PHP fundamentals first</div>
+              <div class="rm-sub">OOP, namespaces, exceptions, PDO.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">2</div>
+            <div>
+              <div class="rm-title">Learn Laravel MVC</div>
+              <div class="rm-sub">Routes, controllers, migrations, seeders.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">3</div>
+            <div>
+              <div class="rm-title">Build a CRUD project</div>
+              <div class="rm-sub">Blog or task manager. Use Laravel Breeze.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#f59e0b20;color:#f59e0b">4</div>
+            <div>
+              <div class="rm-title">Document & deploy</div>
+              <div class="rm-sub">Postman testing. Deploy on Heroku/Render.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="php-fresh-tabs">
+          <button class="res-tab active" onclick="switchTab('php-fresh','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('php-fresh','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('php-fresh','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('php-fresh','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="php-fresh-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://laracasts.com')">Laracasts.com</a><span class="tag paid">paid</span><span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://laravel.com/docs')">Laravel official docs</a><span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://php.net/manual')">php.net manual</a><span class="tag free">free</span><span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://laraveldaily.com')">Laravel Daily</a><span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://larajobs.com')">Larajobs.com</a><span class="tag free">free</span><span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="php-fresh-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>PHP & MySQL Web Dev — Luke Welling<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Laravel: Up & Running — Matt Stauffer<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Learning PHP, MySQL & JavaScript<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Modern PHP — Josh Lockhart<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="php-fresh-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@LaravelDaily')">Laravel Daily</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@Laracasts')">Laracasts Official</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TraversyMedia')">Traversy Media — PHP</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ProgramWithGio')">Program with Gio</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@codecourse')">Codecourse</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="php-fresh-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TheNewBaghdad')">The New Baghdad — برمجة</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@RamiZain')">Rami Zain — PHP/Laravel</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@HassanAbdelwahed')">Hassan Abdelwahed</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ArabicLaravel')">Arabic Laravel Community</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@mustafa_khaled_dev')">مصطفى خالد — Laravel</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">Laravel Certified Developer</div>
+          <div class="cert-item">PHP 8 Essentials (Zend)</div>
+          <div class="cert-item">freeCodeCamp Back End Cert.</div>
+        </div>
+      </div>
+
+      <!-- PHP JUNIOR -->
+      <div class="level-col">
+        <div class="level-badge badge-junior">⚡ Junior · 1–3 yrs</div>
+        <h3>PHP/Laravel — Mid</h3>
+        <p class="summary">API auth, queues, Redis, testing with Pest, Livewire, and frontend integration. Build real
+          production APIs.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Sanctum / Passport</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Laravel Queues</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Pest / PHPUnit</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Redis caching</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>Livewire</span>
+          <span class="skill-pill"><span class="dot" style="background:#4f8ef7"></span>Inertia.js</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>MySQL indexing</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Docker</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">1</div>
+            <div>
+              <div class="rm-title">Master Laravel API dev</div>
+              <div class="rm-sub">Sanctum, versioning, resource transformers.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">2</div>
+            <div>
+              <div class="rm-title">Queues and caching</div>
+              <div class="rm-sub">Jobs, events, listeners. Redis sessions.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">3</div>
+            <div>
+              <div class="rm-title">Write tests properly</div>
+              <div class="rm-sub">Feature + unit tests. Learn TDD with Pest.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#4f8ef720;color:#4f8ef7">4</div>
+            <div>
+              <div class="rm-title">Frontend integration</div>
+              <div class="rm-sub">Livewire or Inertia.js + Vue/React.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="php-junior-tabs">
+          <button class="res-tab active" onclick="switchTab('php-junior','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('php-junior','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('php-junior','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('php-junior','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="php-junior-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://spatie.be/open-source')">Spatie packages</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://pestphp.com')">Pest PHP docs</a><span class="tag free">free</span></span>
+            </div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://livewire.laravel.com')">Livewire docs</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://inertiajs.com')">Inertia.js docs</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://laraveldaily.com')">Laravel Daily blog</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="php-junior-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Laravel: Up & Running — Matt Stauffer<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Test-Driven Laravel — Adam Wathan<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>APIs on Rails / Laravel patterns<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>The Clean Coder — Robert Martin<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="php-junior-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@LaravelDaily')">Laravel Daily</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@Laracasts')">Laracasts (queues, testing)</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ProgramWithGio')">Program with Gio</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@codecourse')">Codecourse</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TinaJoanne_')">Tina Joanne — TDD</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="php-junior-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@RamiZain')">Rami Zain — Laravel Advanced</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TheNewBaghdad')">The New Baghdad</a><span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Mustafa Khalid — Laravel API<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Hassan Abdelwahed — Testing<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>محمد عدنان — Livewire<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">Laravel Certified Developer</div>
+          <div class="cert-item">Zend PHP Engineer</div>
+          <div class="cert-item">Vue.js Certification (Vue School)</div>
+        </div>
+      </div>
+
+      <!-- PHP SENIOR -->
+      <div class="level-col">
+        <div class="level-badge badge-senior">🏆 Senior · 3+ yrs</div>
+        <h3>PHP/Laravel — Senior</h3>
+        <p class="summary">Multi-tenant SaaS, DDD, microservices, Laravel Octane, cloud infrastructure, and technical
+          team leadership.</p>
+        <div class="sec-label">core skills</div>
+        <div class="skills-wrap">
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Multi-tenancy</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>DDD / CQRS</span>
+          <span class="skill-pill"><span class="dot" style="background:#7c3aed"></span>Event Sourcing</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>Laravel Octane</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>Kubernetes</span>
+          <span class="skill-pill"><span class="dot" style="background:#059669"></span>AWS</span>
+          <span class="skill-pill"><span class="dot" style="background:#e11d48"></span>Team leadership</span>
+          <span class="skill-pill"><span class="dot" style="background:#f59e0b"></span>DB performance</span>
+        </div>
+        <div class="sec-label">roadmap</div>
+        <div class="roadmap-list">
+          <div class="rm-item">
+            <div class="rm-num" style="background:#7c3aed20;color:#7c3aed">1</div>
+            <div>
+              <div class="rm-title">Architect complex systems</div>
+              <div class="rm-sub">DDD, CQRS, event sourcing, multi-tenant SaaS.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#f59e0b20;color:#f59e0b">2</div>
+            <div>
+              <div class="rm-title">Performance mastery</div>
+              <div class="rm-sub">Octane, query opt., Telescope profiling.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#05966920;color:#059669">3</div>
+            <div>
+              <div class="rm-title">Cloud infrastructure</div>
+              <div class="rm-sub">Docker, Kubernetes, Laravel Forge, AWS.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-num" style="background:#e11d4820;color:#e11d48">4</div>
+            <div>
+              <div class="rm-title">Lead the team</div>
+              <div class="rm-sub">Coding standards, architecture reviews.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">resources</div>
+        <div class="res-tabs" id="php-senior-tabs">
+          <button class="res-tab active" onclick="switchTab('php-senior','sites',this)">Sites</button>
+          <button class="res-tab" onclick="switchTab('php-senior','books',this)">Books</button>
+          <button class="res-tab" onclick="switchTab('php-senior','yt-en',this)">YouTube EN</button>
+          <button class="res-tab" onclick="switchTab('php-senior','yt-ar',this)">YouTube AR</button>
+        </div>
+        <div id="php-senior-sites" class="res-panel active">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://spatie.be/open-source')">Spatie Laravel Beyond CRUD</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://laravel-octane.com')">Laravel Octane docs</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://martinfowler.com/tags/domain-driven-design.html')">Martin Fowler —
+                  DDD</a><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://forge.laravel.com')">Laravel Forge</a><span
+                  class="tag paid">paid</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://aws.amazon.com/architecture')">AWS Architecture Center</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="php-senior-books" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Domain-Driven Laravel — Jesse Griffin<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Laravel Beyond CRUD — Spatie<span
+                  class="tag free">free</span><span class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Designing Data-Intensive Apps — Kleppmann<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>High Performance MySQL<span
+                  class="tag en">EN</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Building Microservices — Sam Newman<span
+                  class="tag en">EN</span></span></div>
+          </div>
+        </div>
+        <div id="php-senior-yt-en" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@LaravelDaily')">Laravel Daily — advanced</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@Laracasts')">Laracasts — Octane & DDD</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@TechWorldwithNana')">TechWorld Nana — K8s</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@ByteByteGo')">ByteByteGo — architecture</a><span
+                  class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span><a class="rl"
+                  onclick="openLink('https://youtube.com/@GauravSensei')">Gaurav Sen</a><span
+                  class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div id="php-senior-yt-ar" class="res-panel">
+          <div class="res-list">
+            <div class="res-item"><span class="ri">→</span><span>Rami Zain — DDD & Architecture<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Code Zilla — Microservices<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>محمد الحجار — AWS & Cloud<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Rashed Alsubhi — DevOps<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+            <div class="res-item"><span class="ri">→</span><span>Ahmed Al-Sisi — System Design<span
+                  class="tag ar">AR</span><span class="tag free">free</span></span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:.6rem">certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">Laravel Certified Developer (advanced)</div>
+          <div class="cert-item">AWS Solutions Architect Associate</div>
+          <div class="cert-item">Docker Certified Associate</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JOB SECTION -->
+  <div class="job-section">
+    <h2>Find a job — all platforms</h2>
+    <p>Curated job boards for both tracks. Click any card to open it.</p>
+    <div class="sec-label">software engineer</div>
+    <div class="job-grid" style="margin-bottom:1rem">
+      <div class="job-card" onclick="openLink('https://linkedin.com/jobs')"><span class="jarrow">↗</span>
+        <div class="jname">LinkedIn Jobs</div>
+        <div class="jdesc">Largest network</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://wellfound.com')"><span class="jarrow">↗</span>
+        <div class="jname">Wellfound</div>
+        <div class="jdesc">Startup focused</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://glassdoor.com')"><span class="jarrow">↗</span>
+        <div class="jname">Glassdoor</div>
+        <div class="jdesc">Salaries + reviews</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://hired.com')"><span class="jarrow">↗</span>
+        <div class="jname">Hired</div>
+        <div class="jdesc">Companies apply to you</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://remote.co')"><span class="jarrow">↗</span>
+        <div class="jname">Remote.co</div>
+        <div class="jdesc">Remote-first roles</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://weworkremotely.com')"><span class="jarrow">↗</span>
+        <div class="jname">We Work Remotely</div>
+        <div class="jdesc">Global remote jobs</div>
+      </div>
+    </div>
+    <div class="sec-label">php / laravel</div>
+    <div class="job-grid" style="margin-bottom:1rem">
+      <div class="job-card" onclick="openLink('https://larajobs.com')"><span class="jarrow">↗</span>
+        <div class="jname">Larajobs.com</div>
+        <div class="jdesc">Official Laravel board</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://remoteok.com/remote-laravel-jobs')"><span class="jarrow">↗</span>
+        <div class="jname">Remote OK</div>
+        <div class="jdesc">Remote PHP/Laravel</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://upwork.com')"><span class="jarrow">↗</span>
+        <div class="jname">Upwork</div>
+        <div class="jdesc">Freelance PHP projects</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://toptal.com')"><span class="jarrow">↗</span>
+        <div class="jname">Toptal</div>
+        <div class="jdesc">Elite freelance network</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://indeed.com')"><span class="jarrow">↗</span>
+        <div class="jname">Indeed</div>
+        <div class="jdesc">Millions of listings</div>
+      </div>
+      <div class="job-card" onclick="openLink('https://forasna.com')"><span class="jarrow">↗</span>
+        <div class="jname">Forasna</div>
+        <div class="jdesc">Arabic job platform</div>
+      </div>
+    </div>
+    <div class="sec-label">tips</div>
+    <div class="tips-row" style="margin-bottom:1rem">
+      <div class="tip"><span class="ti">📄</span>
+        <div class="tt">Polish your CV</div>
+        <div class="tx">1 page junior, 2 senior. Tailor per role.</div>
+      </div>
+      <div class="tip"><span class="ti">🔗</span>
+        <div class="tt">LinkedIn profile</div>
+        <div class="tx">Update headline, skills, and projects.</div>
+      </div>
+      <div class="tip"><span class="ti">💻</span>
+        <div class="tt">GitHub portfolio</div>
+        <div class="tx">Pin 3–5 deployed, documented projects.</div>
+      </div>
+      <div class="tip"><span class="ti">🤝</span>
+        <div class="tt">Network</div>
+        <div class="tx">Discord, meetups, Twitter/X dev communities.</div>
+      </div>
+      <div class="tip"><span class="ti">✉️</span>
+        <div class="tt">Cold outreach</div>
+        <div class="tx">DM engineers at target companies directly.</div>
+      </div>
+    </div>
+    <div class="sec-label">ai-powered help</div>
+    <div class="action-btns">
+      <button class="abtn blue"
+        onclick="sendPrompt('Help me write a strong Junior Software Engineer CV and cover letter. Include key sections, skills to highlight, and a full cover letter template.')">↗
+        SE Junior — CV & Cover Letter</button>
+      <button class="abtn blue"
+        onclick="sendPrompt('Give me a complete technical interview prep guide for a Junior Software Engineer. Include DSA questions, system design basics, and behavioral tips.')">↗
+        SE Junior — Interview Prep</button>
+      <button class="abtn purple"
+        onclick="sendPrompt('Help me write a strong Junior PHP/Laravel Developer CV and cover letter. Include key skills, portfolio tips, and a full cover letter template.')">↗
+        Laravel Junior — CV & Cover Letter</button>
+      <button class="abtn purple"
+        onclick="sendPrompt('Give me a complete interview prep guide for a Junior PHP/Laravel Backend Developer. Include PHP/Laravel technical questions, live coding tips, and common interview patterns.')">↗
+        Laravel Junior — Interview Prep</button>
+      <button class="abtn green"
+        onclick="sendPrompt('Help me write a Senior Software Engineer CV. Focus on leadership, system design, measurable impact. Include a full template and cover letter.')">↗
+        SE Senior — CV & Cover Letter</button>
+      <button class="abtn green"
+        onclick="sendPrompt('Give me a Senior PHP/Laravel Developer interview prep guide. Include system design, DDD questions, leadership scenarios, and salary negotiation tips.')">↗
+        Laravel Senior — Interview Prep</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(prefix, type, btn) {
+  const tabs = document.querySelectorAll('#'+prefix+'-tabs .res-tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['sites','books','yt-en','yt-ar'].forEach(t=>{
+    const el = document.getElementById(prefix+'-'+t);
+    if(el) el.classList.remove('active');
+  });
+  const target = document.getElementById(prefix+'-'+type);
+  if(target) target.classList.add('active');
+}
+</script>
